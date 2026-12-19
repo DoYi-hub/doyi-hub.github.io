@@ -42,7 +42,7 @@ downloads/doyilab-site/
 - 페이지별 `<title>`, `meta description`, `canonical`, `robots(index, follow, max-image-preview:large)`, Open Graph, Twitter 카드, `theme-color`.
 - **JSON-LD 구조화 데이터** (`<script type="application/ld+json">`):
   - index.html — `WebSite` + `Person`(김도이) + `CollectionPage`(ItemList: 네 개 페이지)
-  - about.html — `ProfilePage` + `Person` + `Book`(《1인 네일샵, 창업의 모든 것》, ISBN 9791171298235) + `BreadcrumbList`
+  - about.html — `ProfilePage` + `Person` + `Book` 9권(《업하려면 엎어라》 ISBN 9791187213994, 《1인 네일샵, 창업의 모든 것》 ISBN 9791171298235, 전공·실무서 7권) + `BreadcrumbList`
   - monthly.html — `Blog` + `BlogPosting`(창간 준비호) + `BreadcrumbList`
   - standard.html / technote.html — `Article` + `BreadcrumbList`
   - growth.html — `Article` + `FAQPage`(4문항) + `BreadcrumbList`
@@ -53,12 +53,8 @@ downloads/doyilab-site/
 
 | 자리 | 파일·위치 | 바꿀 내용 |
 |---|---|---|
-| A. 경력 표 | `about.html` `<!-- [교체 자리 A] -->` 아래 `<table class="profile-table">` | 확정된 공식 표기로 각 `dd` 값 수정 |
-| B. 대학명·직함 | `about.html` `<!-- [교체 자리 B] -->` 아래 행 + `about.html` 타임라인 `2017` 행 | 지금은 '대학 전임교원'으로만 표기. 사용자가 확정하면 예: `○○대학교 네일전공 전임교원` |
-| B′. 같은 표기가 아래에도 있음 | `index.html` 204행(fact), `index.html`·`about.html` JSON-LD `jobTitle`, `about.html` 189행 | 한 곳을 바꾸면 여기도 함께 바꿔 주세요 |
-| C. 걸어온 길 | `about.html` `<!-- [교체 자리 C] -->` 아래 `<ol class="timeline">` | 연도·기관명이 정해지면 보완 |
+| A–E. 프로필·걸어온 길·저서 | `about.html`, `index.html` | **2026-12-19 반영 완료** — 직함 '대학 교수'(학교명 미표기), 자격 '미국 뉴욕주 네일 스페셜티·왁싱 라이선스', 학위 '이학박사(패션과 뷰티문화전공)·향장학석사(향장미용전공)·경영학석사(경영전공)', 《업하려면 엎어라》 포함 저서 9권, 걸어온 길 서사. 근거: 네이버 인물정보, 교보문고 《업하려면 엎어라》 책 소개 |
 | D. 월간 도이 1호 본문 | `monthly.html` `<article id="post-01">` | 지금은 창간 준비호 초안. 사용자 원고가 오면 본문·`BlogPosting` headline/description 수정 |
-| E. 저서 | `about.html` 저서 섹션 | 책 제목·ISBN 확인. 다른 저서(예: 《업하려면 엎어라》)를 넣으려면 `<h3>` 한 줄 추가 |
 | F. SNS 연결(선택) | 각 페이지 JSON-LD `Person` | 공개할 계정이 정해지면 `"sameAs": ["https://www.instagram.com/doyi.lab/"]` 같은 식으로 추가 |
 | G. 개인 도메인 연결 시 | 전체 파일 | `doyi-hub.github.io` → 새 도메인으로 일괄 치환 (아래 명령 참고) |
 
@@ -69,7 +65,7 @@ grep -rl 'https://doyi-hub.github.io' . | xargs sed -i 's#https://doyi-hub.githu
 ```
 
 ### 기준으로 삼은 사실 (이 밖의 수치·후기는 넣지 않았습니다)
-2001년부터 네일 현장 · 미국 자격 · 네일샵 5곳 약 15년 운영 · 2017년부터 대학 교육(대학 전임교원) · 교육과정·교재·시험 개발 · 고객 상담·예약·불만 응대 교육 · 네일 전공 박사 · 창업서 저자(《1인 네일샵, 창업의 모든 것》).
+2001년부터 네일 현장 · 미국 뉴욕주 네일 스페셜티·왁싱 라이선스 · 네일샵 5곳 약 15년 운영(체인점화 포함) · 2014년부터 대학 강단(겸임조교수)·2017년부터 대학 교수 · 교육과정·교재·시험 개발 · 고객 상담·예약·불만 응대 교육 · 이학박사(패션과 뷰티문화전공)·향장학석사(향장미용전공)·경영학석사(경영전공) · 저서 《업하려면 엎어라》(생각수레, 2021.08.25, ISBN 9791187213994), 《1인 네일샵, 창업의 모든 것》(ISBN 9791171298235) 외 네일·뷰티 전공·실무서 7권(《뷰티 색채학》 2018, 《NCS기반 베이직 메이크업》 2017, 《완전정복 네일미용사 총정리 문제집》·《네일미용학》 2014, 《Pattern to Pattern》·《Illustration to Illustration》·《Make Up to Make Up》 2013).
 수강생 수·매출·후기 같은 확인되지 않은 수치는 일부러 비워 두었습니다. (본문의 원칙·조언 글은 위 경력 범위 안의 일반적인 내용으로만 작성한 **초안**이므로, 사용자가 쓴 글이 오면 그대로 교체하는 것이 가장 좋습니다.)
 
 ### 테크노트 사실 메모
